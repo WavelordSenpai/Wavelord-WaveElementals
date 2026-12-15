@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Env / secrets - NEVER commit real keys
+.env
+.env.local
+ADMIN_ONLY.md
+
+# Capacitor / Android build artifacts
+www/
+android/
+*.keystore
+*.jks
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
