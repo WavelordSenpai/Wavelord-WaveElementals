@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wave Elements — Every Element, In Every World</title>
+<meta name="description" content="An interactive periodic table. Board, life contexts, temperature, stories and Walter Russell octaves.">
+<meta name="theme-color" content="#070812">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="dotCanvas" aria-hidden="true"></canvas>
+
+<section id="landing">
+  <div id="landingInner">
+    <p id="landingKicker">WAVELORD PRESENTS</p>
+    <h1 id="landingTitle">Wave<br>Elements</h1>
+    <p id="landingTagline">Every element, in every world.</p>
+    <p id="landingSub">Tap an element. See where it lives in your body, your home, your phone, and in Walter Russell's octaves.</p>
+    <button id="tapBtn" data-act="skipSplash" type="button">TAP TO EXPLORE</button>
+    <div id="landingChips">
+      <span>118 Elements</span><span>Board</span><span>Graph</span><span>Russell</span>
+    </div>
+  </div>
+</section>
+
+<div id="appShell" class="hidden">
+  <header id="topbar">
+    <div class="brand">
+      <strong id="brandTitle">Wave Elements</strong>
+      <small id="brandSub">Every element, in every world</small>
+    </div>
+    <div class="hdr-actions">
+      <button id="colorToggle" type="button" aria-label="Toggle colour mode">Real Colour</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="controls">
+      <input id="searchInput" type="search" placeholder="Search name, symbol, number... e.g. Iron, Fe, 26" autocomplete="off">
+      <div id="lifeChips" role="group" aria-label="Life contexts">
+        <button type="button" data-life="all" class="chip active">All</button>
+        <button type="button" data-life="body" class="chip">In You</button>
+        <button type="button" data-life="home" class="chip">Home</button>
+        <button type="button" data-life="phone" class="chip">Phone</button>
+        <button type="button" data-life="earth" class="chip">Earth</button>
+        <button type="button" data-life="space" class="chip">Space</button>
+      </div>
+      <div id="tempBox">
+        <label for="tempRange">Temperature <strong id="tempValue">25°C</strong></label>
+        <input id="tempRange" type="range" min="-273" max="3500" value="25" step="1">
+        <div id="tempLegend"><span class="dot solid"></span>Solid <span class="dot liquid"></span>Liquid <span class="dot gas"></span>Gas</div>
+      </div>
+      <div id="viewTabs" role="group" aria-label="Views">
+        <button type="button" data-view="board" class="viewBtn active">Board</button>
+        <button type="button" data-view="graph" class="viewBtn">Graph</button>
+        <button type="button" data-view="russell" class="viewBtn">Russell</button>
+      </div>
+      <p id="statusLine">Loading elements...</p>
+    </section>
+
+    <section id="boardWrap">
+      <div id="board" aria-label="Periodic table board"></div>
+    </section>
+
+    <section id="graphWrap" class="hidden">
+      <canvas id="graphCanvas"></canvas>
+      <p class="panelNote">Graph view arrives in V2. Board data is already linked for it.</p>
+    </section>
+
+    <section id="russellWrap" class="hidden">
+      <div id="russellPanel">
+        <h2>Walter Russell Octaves</h2>
+        <p>Coming after Secret of Light extraction. This panel is reserved so Gemini does not rebuild the app to add it.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav id="bottomNav">
+    <button type="button" data-nav="board">Board</button>
+    <button type="button" data-nav="search">Search</button>
+    <button type="button" data-nav="life">Life</button>
+    <button type="button" data-nav="temp">Temp</button>
+    <button type="button" data-nav="graph">Graph</button>
+    <button type="button" data-nav="russell">Russell</button>
+  </nav>
+</div>
+
+<div id="detailOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="detailName">
+  <div id="detailSheet">
+    <button id="detailClose" type="button" aria-label="Close">×</button>
+    <div id="detailHead">
+      <div id="detailSymbol">Fe</div>
+      <div>
+        <h2 id="detailName">Iron</h2>
+        <p id="detailMeta">26 · Transition Metal</p>
+      </div>
+    </div>
+    <div id="spectralBar" aria-label="Spectral fingerprint"></div>
+    <p id="detailStory"></p>
+    <div id="detailGrid"></div>
+    <h3>Where you meet it</h3>
+    <div id="detailLife"></div>
+    <h3>Connections</h3>
+    <div id="detailLinks"></div>
+    <button id="toneBtn" type="button">▶ Hear its tone</button>
+  </div>
+</div>
+
+<footer id="siteFooter">
+  <span>Wave Elements by Wavelord</span>
+  <button id="adminLink" type="button">Admin</button>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
